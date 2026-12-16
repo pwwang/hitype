@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "package": "hitype",
+  "task": "t_1af1406c",
+  "generated_at": "2026-12-16T01:03:45-0700",
+  "git": {
+    "base_ref": "origin/master",
+    "working_branch": "opt/aggressive-optimization"
+  },
+  "environment": {
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "platform": "x86_64-conda-linux-gnu",
+    "cpu_count": 32,
+    "rscript": "/home/pwwang/miniconda3/lib/R/bin/Rscript"
+  },
+  "cold_load": {
+    "command": "Rscript --vanilla -e '.libPaths(c(<templib>, .libPaths())); invisible(loadNamespace(\"hitype\"))'",
+    "runs": 5,
+    "startup_seconds": {
+      "median": 0.180000000000001,
+      "min": 0.143000000000001,
+      "max": 10.189,
+      "runs": [0.153, 0.180000000000001, 0.143000000000001, 0.186, 10.189]
+    },
+    "load_seconds": {
+      "median": 2.015,
+      "min": 1.781,
+      "max": 2.135,
+      "runs": [2.043, 2.015, 2.135, 1.877, 1.781]
+    },
+    "delta_seconds": 1.835
+  },
+  "pure_call": {
+    "description": "no stable exported pure callable identified (exports are marker/score pipeline entry points needing Seurat data)",
+    "probe_kind": "import_only",
+    "note": "no stable exported pure callable identified for this package; only cold_load is recorded"
+  }
+}
