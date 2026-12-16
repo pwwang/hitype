@@ -1,7 +1,5 @@
 #' Run hitype_assign for a Seurat object
 #'
-#' @importFrom Seurat GetAssayData
-#' @importFrom Seurat Idents
 #'
 #' @rdname RunHitype
 #'
