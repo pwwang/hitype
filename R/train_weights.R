@@ -839,7 +839,7 @@ run_weights_on_test_data <- function(
     test_data_idx
 ) {
     if ("Seurat" %in% class(exprs)) {
-        clusters <- Idents(exprs)
+        clusters <- Seurat::Idents(exprs)
         exprs <- Seurat::GetAssayData(exprs, layer = "data")
         scaled <- FALSE
     }
@@ -869,7 +869,6 @@ run_weights_on_test_data <- function(
 #'
 #' @keywords internal
 #'
-#' @importFrom Seurat Idents
 #'
 #' @param path_to_gs Path to the gene set file without weights
 #' @param exprs The expression matrix, or a seurat object
@@ -893,7 +892,7 @@ prepare_data_for_training <- function(
 ) {
     if ("Seurat" %in% class(exprs)) {
         if (is.null(clusters)) {
-            clusters <- Idents(exprs)
+            clusters <- Seurat::Idents(exprs)
         } else if (is.character(clusters) && length(clusters) == 1) {
             if (!clusters %in% colnames(exprs@meta.data)) {
                 stop(
