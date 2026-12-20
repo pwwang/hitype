@@ -6,17 +6,23 @@ single-cell RNA-seq data inspired by
 
 ## Features
 
-- Compatibility with
-  [ScType](https://github.com/IanevskiAleksandr/sc-type)
-- Hierarchical and high-resolution cell-type identification
-- Learn marker weights from data with 7 methods: `uniform`,
-  `correlation`, `lr`, `glmnet` (default), `rf`, `xgb`, `lrp`
-- Cross-validated weight training (`cv_folds`) for stable, statistically
-  sound weights
-- Optional marker-sensitivity weighting and score normalization
-  (`use_sensitivity`, `norm`)
-- Speed optimization
-- Support as an R package with unit tests
+Compatibility with
+[ScType](https://github.com/IanevskiAleksandr/sc-type)
+
+Hierarchical and high-resolution cell-type identification
+
+Learn marker weights from data with 7 methods: `uniform`, `correlation`,
+`lr`, `glmnet` (default), `rf`, `xgb`, `lrp`
+
+Cross-validated weight training (`cv_folds`) for stable, statistically
+sound weights
+
+Optional marker-sensitivity weighting and score normalization
+(`use_sensitivity`, `norm`)
+
+Speed optimization
+
+Support as an R package with unit tests
 
 ## Installation
 
@@ -125,15 +131,15 @@ the total marker weight and avoids double-penalizing shared markers.
 learns per-marker weights from a labeled dataset (clusters or cell
 types) with 7 backends:
 
-| `method`      | Description                                       | Requires            |
-|:--------------|:--------------------------------------------------|:--------------------|
-| `uniform`     | Equal weights (baseline)                          | —                   |
-| `correlation` | Correlation of each marker with the cluster label | —                   |
-| `lr`          | Logistic regression (one-vs-rest) coefficients    | —                   |
-| `glmnet`      | Sparse elastic-net logistic regression (default)  | `glmnet`            |
-| `rf`          | Random forest permutation importance              | `ranger`            |
-| `xgb`         | XGBoost gain-based feature importance             | `xgboost`           |
-| `lrp`         | Neural network + Layer-wise Relevance Propagation | `keras`, `innsight` |
+| `method` | Description | Requires |
+|:---|:---|:---|
+| `uniform` | Equal weights (baseline) | — |
+| `correlation` | Correlation of each marker with the cluster label | — |
+| `lr` | Logistic regression (one-vs-rest) coefficients | — |
+| `glmnet` | Sparse elastic-net logistic regression (default) | `glmnet` |
+| `rf` | Random forest permutation importance | `ranger` |
+| `xgb` | XGBoost gain-based feature importance | `xgboost` |
+| `lrp` | Neural network + Layer-wise Relevance Propagation | `keras`, `innsight` |
 
 ``` r
 weights <- train_weights(
