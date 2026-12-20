@@ -1,0 +1,247 @@
+{
+ "repo": "hitype",
+ "tests": [
+  {
+   "nodeid": "tests/testthat/test-property-gs_prepare.R::gs_prepare_marker_suffix_sign",
+   "invariant": "Marker tokens with trailing +, -, or * suffixes decode to signed weights (n+1, -n, 0) with the suffix stripped, and geneSymbolmore2 markers get negative weights.",
+   "primary_fix": "e02dd8e8498f1a8e0af5b95b17b1df94dc339280",
+   "fix_commits": [
+    "e02dd8e8498f1a8e0af5b95b17b1df94dc339280"
+   ],
+   "pre_fix_commit": "120527e3421cc8f8f22f1416e221d04eef11ebdd",
+   "demonstrated": "confirmed: FAILED at pre-fix 120527e342"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-gs_prepare.R::gs_prepare_level_suffix_merging",
+   "invariant": "gs_prepare merges all rows per cell type at each level under the unsuffixed cell-type name (no '..level' suffix remains in gene set names).",
+   "primary_fix": "f365e0e971f1e99d286ab788ad9b0131186e7b76",
+   "fix_commits": [
+    "f365e0e971f1e99d286ab788ad9b0131186e7b76"
+   ],
+   "pre_fix_commit": "aa4406f7da8490b817d49f2a6016215baaf777a5",
+   "demonstrated": "confirmed: FAILED at pre-fix aa4406f7da"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scoring_training.R::hitype_score_zero_variance_finite",
+   "invariant": "hitype_score returns finite, non-NA scores for all cell types and cells even when shared marker genes have zero variance across cells.",
+   "primary_fix": "84f3ab5f6d4d7e6b9576bbcad9f2608ef85d1cfa",
+   "fix_commits": [
+    "84f3ab5f6d4d7e6b9576bbcad9f2608ef85d1cfa"
+   ],
+   "pre_fix_commit": "8efb986effd859e447c79b8b49b1e5ac5f2457f9",
+   "demonstrated": "confirmed: FAILED at pre-fix 8efb986eff"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scoring_training.R::train_weights_zero_variance_dropped",
+   "invariant": "prepare_data_for_training and train_weights drop zero-variance markers with a warning and produce finite weights for the remaining markers.",
+   "primary_fix": "84f3ab5f6d4d7e6b9576bbcad9f2608ef85d1cfa",
+   "fix_commits": [
+    "84f3ab5f6d4d7e6b9576bbcad9f2608ef85d1cfa"
+   ],
+   "pre_fix_commit": "8efb986effd859e447c79b8b49b1e5ac5f2457f9",
+   "demonstrated": "confirmed: FAILED at pre-fix 8efb986eff"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scoring_training.R::train_weights_seurat_learned_weights",
+   "invariant": "train_weights on a Seurat object learns non-degenerate weights consistent with the cell-type labels (own markers positive) instead of collapsing to uniform midpoints.",
+   "primary_fix": "7c1feaaee0e298f6b6ac8e6a54dfc375fa12a13c",
+   "fix_commits": [
+    "7c1feaaee0e298f6b6ac8e6a54dfc375fa12a13c"
+   ],
+   "pre_fix_commit": "4aed89977140aab5efc8fda8e245fbd5d956e314",
+   "demonstrated": "confirmed: FAILED at pre-fix 4aed899771"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scoring_training.R::runhitype_layer_addressing",
+   "invariant": "RunHitype accepts a `layer` argument (not `slot`) and scores the layer passed to GetAssayData.",
+   "primary_fix": "ef475a3a89423a684083699f50ed1be2a7a53dbd",
+   "fix_commits": [
+    "ef475a3a89423a684083699f50ed1be2a7a53dbd"
+   ],
+   "pre_fix_commit": "dd5c9ba598d59721e2374e07311f993e269d5685",
+   "demonstrated": "confirmed: FAILED at pre-fix dd5c9ba598"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "034c92e1f0010d32ffca1ecba31cb07fc1d1419f",
+   "date": "2026-09-16",
+   "subject": "fix: update pbmc data loading method in tests to use SeuratData::LoadData",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only: switched pbmc3k loading in test-train_weights.R to SeuratData::LoadData (plus DESCRIPTION dependency)."
+  },
+  {
+   "sha": "8851582a311674237b8c7eee93260f870a400885",
+   "date": "2026-09-08",
+   "subject": "fix: fix checks",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "build/check metadata only: .Rbuildignore, DESCRIPTION, README.Rmd and test-seurat_ext.R adjustments for R CMD check."
+  },
+  {
+   "sha": "84f3ab5f6d4d7e6b9576bbcad9f2608ef85d1cfa",
+   "date": "2026-09-08",
+   "subject": "fix: address zero variance issues in `train_weights()` and `hitype_score()` to prevent silent failures and ensure proper scoring",
+   "module": "R/hitype_score.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scoring_training.R::hitype_score_zero_variance_finite",
+   "reason": ""
+  },
+  {
+   "sha": "7c1feaaee0e298f6b6ac8e6a54dfc375fa12a13c",
+   "date": "2026-09-08",
+   "subject": "fix: correct cluster labeling in train_weights() with Seurat input so weights are actually learned",
+   "module": "R/train_weights.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scoring_training.R::train_weights_seurat_learned_weights",
+   "reason": ""
+  },
+  {
+   "sha": "0787e5e0412c60a6382355c7b88f941e9339019a",
+   "date": "2026-09-08",
+   "subject": "Fix CI: pak can't resolve GitHub-only Suggests packages in DESCRIPTION (#1)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI only: pak dependency resolution in GitHub Actions workflow, DESCRIPTION Remotes and _pkgdown.yml."
+  },
+  {
+   "sha": "03eb8999891202e64496770564c00685fcac65cc",
+   "date": "2026-01-16",
+   "subject": "fix: add requireNamespace checks for ifnb and keras in vignettes",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only: vignette articles requireNamespace guards."
+  },
+  {
+   "sha": "6a09a5bea8986388ceb3212b3dd0f8b504b4c9bf",
+   "date": "2026-01-16",
+   "subject": "fix: update actions/checkout version from v3 to v4 in CI workflow",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI only: actions/checkout version bump in workflow."
+  },
+  {
+   "sha": "f995c24d038b643c0ba6c75fa39201333bac8946",
+   "date": "2026-01-16",
+   "subject": "fix: add Seurat::UpdateSeuratObject call in vignette examples",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs/CI only: vignette UpdateSeuratObject example calls and workflow."
+  },
+  {
+   "sha": "ef475a3a89423a684083699f50ed1be2a7a53dbd",
+   "date": "2026-01-16",
+   "subject": "fix: update parameter name from 'slot' to 'layer' in RunHitype documentation and function",
+   "module": "R/seurat_ext.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scoring_training.R::runhitype_layer_addressing",
+   "reason": ""
+  },
+  {
+   "sha": "dd5c9ba598d59721e2374e07311f993e269d5685",
+   "date": "2026-01-16",
+   "subject": "Fix RoxygenNote version in DESCRIPTION",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs metadata only: RoxygenNote version in DESCRIPTION."
+  },
+  {
+   "sha": "4f03e0d0d01073fc948d58b483195304324351e1",
+   "date": "2023-08-28",
+   "subject": "Fix DESCRIPTION",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "package metadata only: DESCRIPTION edits."
+  },
+  {
+   "sha": "b032330e32f40f567e34d14b34bbf7ce7bcf3cb8",
+   "date": "2023-08-28",
+   "subject": "Fix DESCRIPTION",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "package metadata only: DESCRIPTION edits."
+  },
+  {
+   "sha": "044ff3f325f31572b3cfd9025d8e811a953c450b",
+   "date": "2023-08-28",
+   "subject": "Fix DESCRIPTION",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "package metadata only: DESCRIPTION edits."
+  },
+  {
+   "sha": "97864cd5802e4e60ac0d68292f5c97690388796a",
+   "date": "2023-08-25",
+   "subject": "Fix pkgdown in CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI only: pkgdown workflow configuration."
+  },
+  {
+   "sha": "35a2a645e2b1aa472359e43c0ec14a7b1685b76e",
+   "date": "2023-08-25",
+   "subject": "Fix pkgdown in CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI only: pkgdown workflow configuration."
+  },
+  {
+   "sha": "a8379d59bb6a72225a7684951315ec3ae320e214",
+   "date": "2023-08-25",
+   "subject": "Fix cache deps in CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI only: workflow dependency cache configuration."
+  },
+  {
+   "sha": "abe76dadea6a8b3aef6bfd0a174d2695efb6788e",
+   "date": "2023-08-21",
+   "subject": "Try fixing CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI only: GitHub Actions workflow adjustments."
+  },
+  {
+   "sha": "e02dd8e8498f1a8e0af5b95b17b1df94dc339280",
+   "date": "2023-08-16",
+   "subject": "Fix negaive genes not counted",
+   "module": "R/gs_prepare.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-gs_prepare.R::gs_prepare_marker_suffix_sign",
+   "reason": ""
+  },
+  {
+   "sha": "f365e0e971f1e99d286ab788ad9b0131186e7b76",
+   "date": "2023-08-16",
+   "subject": "Fix cell names with suffices",
+   "module": "R/gs_prepare.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-gs_prepare.R::gs_prepare_level_suffix_merging",
+   "reason": ""
+  },
+  {
+   "sha": "ae8612796828203db3c72c62125ea3cc42c379c2",
+   "date": "2023-08-16",
+   "subject": "Fix DESCRIPTION for deps",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "build metadata only: DESCRIPTION dependencies, README.Rmd and workflow."
+  }
+ ]
+}

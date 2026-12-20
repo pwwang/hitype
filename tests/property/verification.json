@@ -1,0 +1,49 @@
+{
+ "repo": "hitype",
+ "suite": {
+  "rc": 0,
+  "n": 6,
+  "wall_s": 5.58,
+  "failed": 0,
+  "errored": 0,
+  "skipped": 0,
+  "passing": 6
+ },
+ "collect_missing": [],
+ "checks": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/testthat/test-property-gs_prepare.R::gs_prepare_marker_suffix_sign",
+   "pre_fix_commit": "120527e3421cc8f8f22f1416e221d04eef11ebdd",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scoring_training.R::train_weights_seurat_learned_weights",
+   "pre_fix_commit": "4aed89977140aab5efc8fda8e245fbd5d956e314",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scoring_training.R::hitype_score_zero_variance_finite",
+   "pre_fix_commit": "8efb986effd859e447c79b8b49b1e5ac5f2457f9",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scoring_training.R::train_weights_zero_variance_dropped",
+   "pre_fix_commit": "8efb986effd859e447c79b8b49b1e5ac5f2457f9",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-gs_prepare.R::gs_prepare_level_suffix_merging",
+   "pre_fix_commit": "aa4406f7da8490b817d49f2a6016215baaf777a5",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scoring_training.R::runhitype_layer_addressing",
+   "pre_fix_commit": "dd5c9ba598d59721e2374e07311f993e269d5685",
+   "outcome": "failed_pre_fix"
+  }
+ ],
+ "demonstrated": {
+  "failed_pre_fix": 6
+ }
+}
